@@ -1,2 +1,0 @@
-document.getElementById('rulesBox').innerHTML = `<div style="border:1px solid red;padding:10px;border-radius:10px"><h3>📜 Rules - মানতেই হবে</h3><p>1. হ্যাক দিয়ে ক্ষতি করা যাবে না | 2. গালি দেওয়া যাবে না | 3. ভুয়া সাহায্য চাওয়া যাবে না | 4. কারো পাসওয়ার্ড চাওয়া যাবে না | 5. Admin এর কথাই শেষ কথা</p><label><input type="checkbox" id="agree"> আমি মানবো</label> <button id="okRule">রাজি</button></div>`;
-document.getElementById('okRule').onclick = () => { if(!document.getElementById('agree').checked) return alert('আগে টিক দাও'); alert('Welcome!'); };
