@@ -7,7 +7,6 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <header>
   <h1>JS SignalCraft</h1>
   <p>AI ja shikhay na, amra tai shikhai.</p>
@@ -17,7 +16,7 @@
   </div>
   <div style="margin-top:10px">
     <button onclick="showPage('home')">🏠 Home</button>
-    <button onclick="showPage('library')">📚 Book Library</button>
+    <button onclick="showPage('library')">📚 Book Library - 60 ta Book</button>
     <button onclick="showPage('auth')">🔐 Login / Sign Up</button>
     <button onclick="goAdmin()">🛡️ Admin</button>
   </div>
@@ -29,29 +28,23 @@
     <h2>Welcome to JS SignalCraft</h2>
     <p>Book kino - 1 ta kore Unlock hobe - Poro - Download koro.</p>
     <p>Payment: bKash / Nagad / Bank - Bank ekhon OFF, Admin ON korle chalu hobe.</p>
-    <button onclick="showPage('library')">📚 Library Dekho</button>
+    <p><b>60 ta Book - 1000 / 2000 / 3000 / 5000 - Dhape dhape dam barbe</b></p>
+    <button onclick="showPage('library')">📚 Library Dekho - 60 ta Book</button>
     <button onclick="showPage('auth')">🔐 Login Koro - Gmail + Password</button>
   </div>
   <div class="card">
     <h3>🔥 Keno JS SignalCraft?</h3>
+    <p>✅ 60 ta Book - Sob Tools</p>
+    <p>✅ 1 ta kinle 1 ta Unlock</p>
+    <p>✅ bKash / Nagad - QR Scan</p>
+    <p>✅ Bank - BD + Bideshi - SWIFT</p>
     <p>✅ Bangla + English - 2 vashay</p>
-    <p>✅ 1 ta Book kinle 1 ta Unlock - Sob ek sathe khulbe na</p>
-    <p>✅ Download korte parba - Taka dilei</p>
-    <p>✅ bKash / Nagad - QR Scan - Number dekha jabe na</p>
-    <p>✅ Bank - BD + Bideshi - SWIFT diye sorasori Bank e</p>
-  </div>
-  <div class="card">
-    <h3>📚 Popular Books</h3>
-    <p>Nmap - 1000 Taka / $20 - Network Scanning</p>
-    <p>Burp Suite - 5000 Taka / $100 - Web Security</p>
-    <p>Wireshark - 2000 Taka / $50 - Packet Analysis</p>
-    <button onclick="showPage('library')">Sob Book Dekho</button>
   </div>
 </div>
 
 <div id="libraryPage" style="display:none">
-  <h2 style="text-align:center">📚 Book Library - Alada Page</h2>
-  <p style="text-align:center">Taka dile 1 ta kore Book Unlock hobe. Unlock hole Read + Download korte parba.</p>
+  <h2 style="text-align:center">📚 Book Library - 60 ta Book</h2>
+  <p style="text-align:center">Taka dile 1 ta kore Unlock hobe. Level 1: 1000 - Level 2: 2000 - Level 3: 3000 - Level 4: 5000</p>
   <input id="searchBook" placeholder="Search - Nmap, Burp, Wireshark..." oninput="renderLibrary()">
   <div id="libraryGrid" class="book-grid"></div>
 </div>
@@ -59,7 +52,7 @@
 <div id="paymentPage" style="display:none"><div id="paymentArea"></div></div>
 <div id="authPage" style="display:none"><div id="authArea"></div></div>
 
-<!-- Firebase - TOMAR CODE BOSANO HOYE GECHE - signalcraft-codelab -->
+<!-- Firebase - TOMAR CODE - signalcraft-codelab -->
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
@@ -78,6 +71,8 @@ firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
 </script>
+<!-- Books.js AGE, app.js PORE - na hole kaj korbe na -->
+<script src="books.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
