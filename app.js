@@ -1,6 +1,8 @@
-// JS SignalCraft - app.js - COMPLETE - UPDATED
-// allBooks ekhon books.js theke asbe - ekhane ar allBooks likha nai - na hole 2 bar asbe
-// Firebase - signalcraft-codelab - Admin: jszakir21@gmail.com
+// JS SignalCraft - app.js - FINAL - COMPLETE - Eitai Sesh
+// LAB = Jekhane Sobai Shikhbe - Class + Mission
+// Hack Tools Store = Jekhane Boi Kinbe - 60 ta Book - Dokan 1 TA
+// allBooks - books.js theke asbe - ekhane allBooks likhben na
+// Admin: jszakir21@gmail.com
 
 let currentLang = 'bn';
 let currentUser = null;
@@ -28,10 +30,11 @@ let siteSettings = {
 let selBook = null;
 let myBoughtBooks = [];
 
-// ===== AUTH STATE - Firebase =====
+// ===== AUTH STATE =====
 auth.onAuthStateChanged(async (user) => {
   currentUser = user;
-  document.getElementById('userInfo').innerHTML = user ? `Login: ${user.email} <button onclick="doLogout()">Logout</button>` : 'Login koro nai - Login chara Buy / Download hobe na.';
+  let ui = document.getElementById('userInfo');
+  if(ui) ui.innerHTML = user ? `Login: ${user.email} <button onclick="doLogout()">Logout</button>` : 'Login koro nai - Login chara Buy / Download hobe na.';
   if(user){
     await loadSettings();
     await loadMyBooks();
@@ -40,33 +43,77 @@ auth.onAuthStateChanged(async (user) => {
 });
 
 async function loadSettings(){
-  let doc = await db.collection('settings').doc('site').get();
-  if(doc.exists) siteSettings = { ...siteSettings, ...doc.data() };
+  try{
+    let doc = await db.collection('settings').doc('site').get();
+    if(doc.exists) siteSettings = { ...siteSettings, ...doc.data() };
+  }catch(e){}
 }
 async function loadMyBooks(){
   if(!currentUser) return;
-  let snap = await db.collection('users').doc(currentUser.uid).get();
-  if(snap.exists) myBoughtBooks = snap.data().boughtBooks || [];
-  else myBoughtBooks = [];
+  try{
+    let snap = await db.collection('users').doc(currentUser.uid).get();
+    if(snap.exists) myBoughtBooks = snap.data().boughtBooks || [];
+    else myBoughtBooks = [];
+  }catch(e){ myBoughtBooks = []; }
 }
 
-// ===== PAGES =====
+// ===== PAGES - LAB + Hack Tools Store =====
 function showPage(p){
-  ['homePage','libraryPage','paymentPage','authPage'].forEach(id => document.getElementById(id).style.display = 'none');
-  let map = { home:'homePage', library:'libraryPage', payment:'paymentPage', auth:'authPage' };
-  document.getElementById(map[p]).style.display = 'block';
+  let allPages = ['homePage','labPage','libraryPage','classesPage','missionPage','profilePage','messengerPage','helpPage','settingsPage','rulesPage','paymentPage','authPage'];
+  allPages.forEach(id => {
+    let el = document.getElementById(id);
+    if(el) el.style.display = 'none';
+  });
+  let map = {
+    home:'homePage',
+    lab:'labPage',
+    library:'libraryPage',
+    classes:'classesPage',
+    mission:'missionPage',
+    profile:'profilePage',
+    messenger:'messengerPage',
+    help:'helpPage',
+    settings:'settingsPage',
+    rules:'rulesPage',
+    payment:'paymentPage',
+    auth:'authPage'
+  };
+  let target = document.getElementById(map[p] || 'homePage');
+  if(target) target.style.display = 'block';
   if(p==='library') renderLibrary();
+  if(p==='lab') renderLab();
+  if(p==='classes' && typeof renderClasses === 'function') renderClasses();
+  if(p==='mission' && typeof renderMission === 'function') renderMission();
+  if(p==='profile' && typeof renderProfile === 'function') renderProfile();
+  if(p==='messenger' && typeof renderMessenger === 'function') renderMessenger();
+  if(p==='help' && typeof renderHelp === 'function') renderHelp();
+  if(p==='settings' && typeof renderSettings === 'function') renderSettings();
+  if(p==='rules' && typeof renderRules === 'function') renderRules();
   if(p==='auth') showAuth();
 }
 function goAdmin(){ window.location.href = 'admin.html'; }
 function switchLang(l){ currentLang = l; renderLibrary(); }
 
-// ===== AUTH - Gmail + Password - REAL Firebase =====
+// ===== LAB - Jekhane Sobai Shikhbe =====
+function renderLab(){
+  let el = document.getElementById('labArea');
+  if(!el) return;
+  el.innerHTML = `
+  <div class="card" style="text-align:center">
+    <h3>🧪 LAB - Ekhane Sobai Shikhbe</h3>
+    <p>Class Koro - Mission Sesh Koro - Practice Koro.</p>
+    <button onclick="showPage('classes')">🎓 Classes - LAB er Vitor</button>
+    <button onclick="showPage('mission')">🎯 Mission - LAB er Vitor</button>
+    <p style="font-size:12px">LAB e Shikha Free - Boi Kinle Hack Tools Store theke Kinba.</p>
+  </div>`;
+}
+
+// ===== AUTH - Gmail + Password =====
 function showAuth(){
   document.getElementById('authArea').innerHTML = `
   <div class="card" style="max-width:400px;margin:auto;text-align:center">
   <h2>${currentUser ? 'Welcome - ' + currentUser.email : 'Login / Sign Up - Gmail + Password'}</h2>
-  ${currentUser ? `<p>Tomar kena Book: ${myBoughtBooks.length} ta / 60 ta</p><button onclick="showPage('library')">Library Jao</button>` : `
+  ${currentUser ? `<p>Tomar kena Book: ${myBoughtBooks.length} ta / 60 ta - Hack Tools Store theke</p><button onclick="showPage('library')">🛒 Hack Tools Store Jao</button><button onclick="showPage('lab')">🧪 LAB e Jao</button>` : `
   <input id="authName" placeholder="Tomar Name - Sign Up er somoy">
   <input id="authEmail" placeholder="Gmail - rahat@gmail.com">
   <input id="authPass" type="password" placeholder="Password - 6+ digit">
@@ -96,7 +143,7 @@ async function doLogin(){
 }
 async function doLogout(){ await auth.signOut(); currentUser=null; myBoughtBooks=[]; showPage('home'); }
 
-// ===== LIBRARY - 60 ta Book - books.js theke - 1 ta kore Unlock =====
+// ===== HACK TOOLS STORE - Jekhane Boi Kinbe - Dokan 1 TA =====
 function renderLibrary(){
   let q = (document.getElementById('searchBook')?.value || '').toLowerCase();
   let grid = document.getElementById('libraryGrid');
@@ -109,24 +156,22 @@ function renderLibrary(){
     let desc = currentLang==='bn' ? b.descBN : b.descEN;
     let level = b.priceBDT === 1000 ? 'Level 1 - Basic' : b.priceBDT === 2000 ? 'Level 2 - Medium' : b.priceBDT === 3000 ? 'Level 3 - Advance' : 'Level 4 - Pro';
     return `<div class="book ${bought?'unlocked':'locked'}">
-      <h3>${b.name}</h3><p>${b.title}</p><p style="font-size:12px;color:#ffaa00">${level}</p><p>${desc}</p>
+      <h3>${b.name}</h3><p>${b.title}</p><p style="font-size:12px;color:#ffaa00">${level} - Hack Tools Store</p><p>${desc}</p>
       <p><b>${priceText}</b> - ${bought?'✅ Unlocked':'🔒 Locked'}</p>
-      ${bought ? `<button onclick="readBook('${b.id}','${b.name}')">📖 Read Book</button><button onclick="downloadBook('${b.id}','${b.name}')">⬇️ Download PDF</button><p style="font-size:12px;color:#00ff88">Tumi kincho, ekhon porte ar download korte parba.</p>` : `<button onclick="buyBook('${b.id}','${b.name}',${b.priceBDT},${b.priceUSD})">Buy This Book - ${priceText}</button><p style="font-size:12px;color:#ffaa00">Taka na dile Download hobe na.</p>`}
+      ${bought ? `<button onclick="readBook('${b.id}','${b.name}')">📖 Read Book</button><button onclick="downloadBook('${b.id}','${b.name}')">⬇️ Download PDF</button><p style="font-size:12px;color:#00ff88">Tumi kincho, ekhon porte ar download korte parba.</p>` : `<button onclick="buyBook('${b.id}','${b.name}',${b.priceBDT},${b.priceUSD})">Buy This Book - ${priceText}</button><p style="font-size:12px;color:#ffaa00">Taka na dile Download hobe na - Hack Tools Store</p>`}
     </div>`;
   }).join('');
 }
 function readBook(id,name){
-  alert(name + ' Book Khulche...\n\nChapter 1: What is ' + name + '?\nChapter 2: Kivabe bebohar korba\nChapter 3: Kon jaigai bebohar korba\nChapter 4: Ki code run korle ki hobe\nChapter 5: Lab e practice\n\nPura book ekhane poro.');
+  alert(name + ' Book Khulche - Hack Tools Store theke kincho...\n\nChapter 1: What is ' + name + '?\nChapter 2: Kivabe bebohar korba\nChapter 3: Kon jaigai bebohar korba\nChapter 4: Ki code run korle ki hobe\nChapter 5: LAB e practice\n\nPura book ekhane poro.');
 }
 function downloadBook(id,name){
   if(!currentUser){ alert('Age Login koro.'); showPage('auth'); return; }
-  if(!myBoughtBooks.includes(id)){ alert('Age kino, tarpor download.'); return; }
+  if(!myBoughtBooks.includes(id)){ alert('Age Hack Tools Store theke kino, tarpor download.'); return; }
   alert(name + ' PDF Download Hocche - Tumi taka diyecho tai parcho.');
-  // Real PDF - Storage Rules diye lock kora - sudhu kena thakle download hobe
-  // window.location.href = 'https://firebasestorage.googleapis.com/.../books/' + id + '.pdf';
 }
 
-// ===== PAYMENT - bKash / Nagad / Bank - Bank OFF by default =====
+// ===== PAYMENT - Hack Tools Store er Payment - bKash / Nagad / Bank =====
 function buyBook(id,name,priceBDT,priceUSD){
   if(!currentUser){ alert('Age Gmail + Password diye Login koro. Login chara Buy hobe na.'); showPage('auth'); return; }
   selBook = { id, name, priceBDT, priceUSD };
@@ -170,19 +215,20 @@ function renderPayment(){
   }
 
   document.getElementById('paymentArea').innerHTML = `
-    <h2 style="text-align:center">Payment - ${selBook.name} Book</h2>
+    <h2 style="text-align:center">🛒 Hack Tools Store - Payment - ${selBook.name} Book</h2>
     <p style="text-align:center">${selBook.priceBDT} Taka | $${selBook.priceUSD} Dollar</p>
     ${bkashHTML}
     ${nagadHTML}
     ${bankHTML}
-    <button onclick="showPage('library')">Back to Library</button>`;
+    <button onclick="showPage('library')">Back to Hack Tools Store</button>
+    <button onclick="showPage('lab')">Back to LAB</button>`;
 }
 async function submitBDPayment(method){
   let trx = document.getElementById(method==='bKash' ? 'trxIdBkash' : 'trxIdNagad').value.trim();
   let num = document.getElementById(method==='bKash' ? 'senderBkash' : 'senderNagad').value.trim();
   if(!trx || !num){ document.getElementById(method==='bKash' ? 'bdResultBkash' : 'bdResultNagad').innerText = 'TrxID ar Number 2 tai lagbe.'; return; }
   await db.collection('paymentRequests').add({ bookId: selBook.id, book: selBook.name, userId: currentUser.uid, userEmail: currentUser.email, price: selBook.priceBDT, trx, number: num, method, type: 'BD', status: 'pending', time: new Date().toISOString() });
-  document.getElementById(method==='bKash' ? 'bdResultBkash' : 'bdResultNagad').innerText = 'Request Geche. Admin approve korle 1 Book Unlock hobe.';
+  document.getElementById(method==='bKash' ? 'bdResultBkash' : 'bdResultNagad').innerText = 'Request Geche. Admin approve korle 1 Book Unlock hobe - Hack Tools Store';
 }
 async function submitBankPayment(){
   if(!siteSettings.bankEnabled){ alert('Bank OFF.'); return; }
