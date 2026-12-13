@@ -1,0 +1,5 @@
+body{background:#050810;color:#fff;font-family:Arial;margin:0;padding:10px}
+header{text-align:center;background:#0e1628;padding:20px;border-radius:12px}
+button{background:#00ff88;color:#000;border:none;padding:10px 14px;border-radius:8px;font-weight:bold;margin:4px;cursor:pointer}
+input{padding:10px;border-radius:8px;border:1px solid #333;background:#111;color:#fff;width:80%;margin:4px}
+nav{text-align:center;margin:10px}
