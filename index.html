@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JS SignalCraft - Learn To Protect</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>🛡️ JS SignalCraft</h1><p>Learn To Protect - 100 Class + Mission Only</p>
+<button id="googleLogin">Login with Google</button><p id="userInfo"></p></header>
+<nav><button onclick="showPage('home')">Home</button><button onclick="showPage('classes')">Classes (100)</button><button onclick="showPage('mission')">Mission</button><button onclick="showPage('profile')">Profile</button><button onclick="showPage('help')">Help Center</button><button onclick="showPage('chat')">Messenger</button><button onclick="showPage('settings')">Settings</button></nav>
+<main>
+<div id="homePage"><h2>Welcome!</h2><div id="rulesBox"></div><div id="noticeBox"></div></div>
+<div id="classesPage" style="display:none"><h2>100 Classes</h2><p id="classProgress"></p><div id="classArea"></div></div>
+<div id="missionPage" style="display:none"><div id="missionArea"></div><div id="profileBox"></div><div id="certArea"></div></div>
+<div id="profilePage" style="display:none"><div id="profileFull"></div></div>
+<div id="helpPage" style="display:none"><div id="helpArea"></div></div>
+<div id="chatPage" style="display:none"><div id="chatArea"></div></div>
+<div id="settingsPage" style="display:none"><div id="settingsArea"></div></div>
+</main>
+<script src="classes.js"></script><script src="mission.js"></script><script src="profile.js"></script><script src="settings.js"></script><script src="help.js"></script><script src="messenger.js"></script><script src="rules.js"></script><script src="app.js"></script>
+</body></html>
