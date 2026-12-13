@@ -1,2 +1,0 @@
-document.getElementById('helpArea').innerHTML = `<h3>🆘 Help Center</h3><input id="helpText" placeholder="কি সাহায্য লাগবে?"><button id="askHelp">সাহায্য চাও</button><div id="helpList"><p>একজন সাহায্য চাইছে: আমার আইডি হ্যাক হইছে</p></div>`;
-document.getElementById('askHelp').onclick = () => { let t=document.getElementById('helpText').value; if(!t) return; alert('সাহায্য চাওয়া হইছে: '+t); };
