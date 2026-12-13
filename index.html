@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JS SignalCraft — Ethical Hacking Lab, Books & Codename Lounge</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <div id="adsense-header-slot" class="ad-slot"></div>
+
+  <header class="topbar">
+    <div class="brand-block">
+      <div class="brand-title">JS SignalCraft</div>
+      <div class="brand-sub">Owned &amp; Operated by Zakir • Contact: mdzakir2007zakir@gmail.com</div>
+    </div>
+    <div id="auth-status-bar" class="auth-bar"></div>
+  </header>
+
+  <nav class="main-nav">
+    <button class="nav-btn active" data-view="home">Home</button>
+    <button class="nav-btn" data-view="lab">Ethical Hacking Lab</button>
+    <button class="nav-btn" data-view="books">Hack Books Store</button>
+    <button class="nav-btn" data-view="chat">Codename Chat</button>
+    <button class="nav-btn" data-view="profile">Profile &amp; Settings</button>
+    <button class="nav-btn admin-only hidden" id="nav-admin-btn" data-view="admin">Admin Panel</button>
+  </nav>
+
+  <main id="app-root" class="container"></main>
+
+  <div id="adsense-footer-slot" class="ad-slot"></div>
+
+  <footer class="footer">
+    <div>© <span id="year-span"></span> JS SignalCraft. All rights reserved. Owner: Zakir.</div>
+    <div class="footer-links">
+      <a id="privacy-link-el" href="#privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+      <span>•</span>
+      <a id="terms-link-el" href="#terms" target="_blank" rel="noopener noreferrer">Terms of Service</a>
+      <span>•</span>
+      <span>Support: mdzakir2007zakir@gmail.com</span>
+    </div>
+  </footer>
+
+  <script src="firebase-init.js"></script>
+  <script src="lab.js"></script>
+  <script src="books.js"></script>
+  <script src="codename-chat.js"></script>
+  <script src="profile-settings.js"></script>
+  <script src="admin.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
