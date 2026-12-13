@@ -1,0 +1,2 @@
+document.getElementById('chatArea').innerHTML = `<h3>💬 Student Messenger</h3><div id="chatBox"><p>SCOUT-07: সবাই কেমন আছো?</p></div><input id="chatInput" placeholder="মেসেজ লিখো"><button id="sendChat">পাঠাও</button>`;
+document.getElementById('sendChat').onclick = () => { let t=document.getElementById('chatInput').value; if(!t) return; document.getElementById('chatBox').innerHTML += `<p>তুমি: ${t}</p>`; };
