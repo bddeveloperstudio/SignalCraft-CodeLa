@@ -1,0 +1,392 @@
+(function () {
+  const SIMULATED_TOOL_NAMES = [
+    "NetProbe-X", "PacketLens", "AirPulse-Sim", "PortBeacon", "WebShield-Scan",
+    "DnsTrace-Sim", "BannerSpy-Sim", "AuthCheck-Sim", "SocketRelay-Sim", "LogWatch-Sim",
+    "SubMap-Sim", "HeaderAudit-Sim", "WifiBeacon-Sim", "FlowMeter-Sim", "ApiEcho-Sim",
+    "HashLab-Sim", "VaultCheck-Sim", "TraceRoute-Sim", "FuzzLite-Sim", "GuardRule-Sim",
+    "ProxyHop-Sim", "SniffView-Sim", "ChannelScan-Sim", "ServiceMap-Sim", "CookieCheck-Sim",
+    "SslInspect-Sim", "ArpEcho-Sim", "BeaconDrop-Sim", "CrawlLite-Sim", "RuleTest-Sim",
+    "TunnelSim-X", "FrameCount-Sim", "BandView-Sim", "HostPing-Sim", "ParamCheck-Sim",
+    "CveLookup-Sim", "HexPeek-Sim", "SysAudit-Sim", "AlertSim-X", "HardCheck-Sim"
+  ];
+
+  const MISSIONS = [
+    {
+      id: "mission-1",
+      title: "Mission 01: Simulated Perimeter Mapping",
+      difficulty: "Post-Class 100",
+      prompt: "Run simulated command 'sim-map --target lab-subnet' in the terminal.",
+      requiredCommand: "sim-map --target lab-subnet",
+      rewardCode: "SC-MIS-101"
+    },
+    {
+      id: "mission-2",
+      title: "Mission 02: Simulated Packet Frame Check",
+      difficulty: "Post-Class 100",
+      prompt: "Run simulated command 'sim-frame --iface sim0' in the terminal.",
+      requiredCommand: "sim-frame --iface sim0",
+      rewardCode: "SC-MIS-102"
+    },
+    {
+      id: "mission-3",
+      title: "Mission 03: Simulated Wireless Channel Audit",
+      difficulty: "Post-Class 100",
+      prompt: "Run simulated command 'sim-air --band 2.4ghz' in the terminal.",
+      requiredCommand: "sim-air --band 2.4ghz",
+      rewardCode: "SC-MIS-103"
+    },
+    {
+      id: "mission-4",
+      title: "Mission 04: Basic Script & Hardening Check",
+      difficulty: "Post-Class 100",
+      prompt: "Run simulated command 'sim-code --verify basic' in the terminal.",
+      requiredCommand: "sim-code --verify basic",
+      rewardCode: "SC-MIS-104"
+    },
+    {
+      id: "mission-5",
+      title: "Mission 05: Full Lab Graduation Check",
+      difficulty: "Post-Class 100",
+      prompt: "Run simulated command 'sim-status --all' in the terminal.",
+      requiredCommand: "sim-status --all",
+      rewardCode: "SC-MIS-105"
+    }
+  ];
+
+  function getToolsForClass(classNumber) {
+    if (classNumber < 20) return [];
+    const offset = ((classNumber - 20) * 10) % SIMULATED_TOOL_NAMES.length;
+    const list = [];
+    for (let i = 0; i < 10; i++) {
+      const name = SIMULATED_TOOL_NAMES[(offset + i) % SIMULATED_TOOL_NAMES.length];
+      list.push({
+        slot: i + 1,
+        simName: name,
+        simCommand: `sim-run ${name.toLowerCase()} --mode basic`,
+        basicCode: `// Basic simulated code for ${name} (Class ${classNumber})\nfunction runBasic${i + 1}(target) {\n  return { tool: "${name}", target: target || "sandbox.local", mode: "SIMULATED_BASIC" };\n}\nconsole.log(runBasic${i + 1}("sandbox.local"));`
+      });
+    }
+    return list;
+  }
+
+  function buildClassItem(classNumber) {
+    const isCodingFocus = classNumber % 2 === 0;
+    const topic = isCodingFocus
+      ? `Coding & Scripting Foundations — Module ${classNumber}`
+      : `Ethical Hacking & Defense Concepts — Module ${classNumber}`;
+    const tools = getToolsForClass(classNumber);
+
+    return {
+      number: classNumber,
+      title: `Class ${classNumber}: ${topic}`,
+      track: isCodingFocus ? "Coding" : "Ethical Hacking",
+      summary: classNumber < 20
+        ? "Complete this class to unlock the next class. Simulated 10-tool packs begin from Class 20."
+        : "Includes 10 simulated tools with basic starter code only. Complete this class to unlock the next class. For full tool coverage and complete codes, buy the book in Hack Books Store.",
+      basicLessonCode: isCodingFocus
+        ? `// Starter coding snippet for Class ${classNumber}\nconst mode = "SIMULATION_ONLY";\nconst classNo = ${classNumber};\nconsole.log("Class:", classNo, "Mode:", mode);`
+        : `# Simulated ethical check snippet for Class ${classNumber}\n# Real hacking tools and real attack commands are not included here.\nECHO "Simulated lab active for Class ${classNumber}"`,
+      tools
+    };
+  }
+
+  const CLASSES = Array.from({ length: 100 }, (_, idx) => buildClassItem(idx + 1));
+
+  function getCompletedClasses() {
+    const p = window.SignalCraftState.profile;
+    return p && Array.isArray(p.completedClasses) ? p.completedClasses.map(Number) : [];
+  }
+
+  function isClassUnlocked(classNumber, completedList) {
+    if (classNumber === 1) return true;
+    return completedList.includes(classNumber - 1);
+  }
+
+  function areMissionsUnlocked(completedList) {
+    return completedList.includes(100);
+  }
+
+  function evaluateTerminalCommand(rawInput, activeClass, activeMission) {
+    const cmd = rawInput.trim();
+    if (!cmd) return "";
+    if (cmd === "help") {
+      return [
+        "Simulated terminal commands:",
+        "  help                  - Show commands",
+        "  clear                 - Clear screen",
+        "  class-info            - Show current class info",
+        "  run-basic             - Run basic starter code",
+        "  sim-tools             - List 10 simulated tools (Class 20+)",
+        "  sim-run <tool>        - Run simulated mock tool (basic output only)",
+        "  sim-map --target lab-subnet",
+        "  sim-frame --iface sim0",
+        "  sim-air --band 2.4ghz",
+        "  sim-code --verify basic",
+        "  sim-status --all"
+      ].join("\n");
+    }
+    if (cmd === "clear") return "__CLEAR__";
+    if (cmd === "class-info") {
+      return `[SIM] ${activeClass.title} | Track: ${activeClass.track} | Simulated Tools: ${activeClass.tools.length}`;
+    }
+    if (cmd === "run-basic") {
+      return `[SIM OUTPUT | Class ${activeClass.number}]:\n${activeClass.basicLessonCode}`;
+    }
+    if (cmd === "sim-tools") {
+      if (!activeClass.tools.length) {
+        return "[SIM] 10-tool simulated packs begin at Class 20.";
+      }
+      return activeClass.tools
+        .map((t) => `  ${t.slot}. ${t.simName}  ->  ${t.simCommand}`)
+        .join("\n");
+    }
+    if (cmd.startsWith("sim-run ")) {
+      const targetTool = cmd.replace("sim-run ", "").trim();
+      return `[SIMULATED ONLY] Running mock '${targetTool}' with basic output. Buy the book in Hack Books Store for full tool details and complete code.`;
+    }
+    if (activeMission && cmd === activeMission.requiredCommand) {
+      return `[MISSION VERIFIED] '${cmd}' completed! Token: ${activeMission.rewardCode}`;
+    }
+    if (["sim-map --target lab-subnet", "sim-frame --iface sim0", "sim-air --band 2.4ghz", "sim-code --verify basic", "sim-status --all"].includes(cmd)) {
+      return `[SIMULATED OUTPUT] '${cmd}' executed in safe simulation mode.`;
+    }
+    return `[SIM] Command '${cmd}' not recognized in simulation mode. Type 'help'.`;
+  }
+
+  window.SignalCraftLab = {
+    classes: CLASSES,
+    missions: MISSIONS,
+    renderLabView: function (rootEl) {
+      const completedClasses = getCompletedClasses();
+      let selectedClassNum = 1;
+      for (let n = 1; n <= 100; n++) {
+        if (isClassUnlocked(n, completedClasses) && !completedClasses.includes(n)) {
+          selectedClassNum = n;
+          break;
+        }
+        if (isClassUnlocked(n, completedClasses)) {
+          selectedClassNum = n;
+        }
+      }
+
+      let selectedMissionId = MISSIONS[0].id;
+      let modeTab = "classes";
+
+      function renderInner() {
+        const doneList = getCompletedClasses();
+        const missionsReady = areMissionsUnlocked(doneList);
+
+        if (!isClassUnlocked(selectedClassNum, doneList)) {
+          selectedClassNum = 1;
+        }
+
+        const currentClass = CLASSES.find((c) => c.number === selectedClassNum) || CLASSES[0];
+        const currentMission = MISSIONS.find((m) => m.id === selectedMissionId) || MISSIONS[0];
+        const isCurrentDone = doneList.includes(currentClass.number);
+        const nextClassUnlocked = currentClass.number < 100 && doneList.includes(currentClass.number);
+
+        rootEl.innerHTML = `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <div>
+                <h2>Ethical Hacking Lab (Classes 1–100 + Missions After 100)</h2>
+                <p class="muted">Sequential progression active: you must finish each class to unlock the next one. From Class 20 onward, each class includes 10 simulated tools with basic code only.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn ${modeTab === "classes" ? "btn-primary" : ""}" id="tab-lab-classes">Classes (1–100)</button>
+                <button class="btn ${modeTab === "missions" ? "btn-primary" : ""}" id="tab-lab-missions">Missions (After 100)</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="lab-content-area"></div>
+
+          <div class="card terminal-box">
+            <h3>Simulated Lab Terminal</h3>
+            <div id="lab-terminal-screen" class="terminal-screen">JS SignalCraft Simulated Terminal Ready. Type 'help' and run.\n</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input type="text" id="lab-terminal-input" placeholder="Enter simulated command..." style="flex:1;min-width:220px;margin:0;" />
+              <button class="btn btn-success" id="lab-terminal-run">Run</button>
+              <button class="btn" id="lab-terminal-clear">Clear</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("tab-lab-classes").onclick = () => {
+          modeTab = "classes";
+          renderInner();
+        };
+
+        document.getElementById("tab-lab-missions").onclick = () => {
+          if (!missionsReady) {
+            showToast("Complete Class 100 first to unlock Missions.");
+            return;
+          }
+          modeTab = "missions";
+          renderInner();
+        };
+
+        const area = document.getElementById("lab-content-area");
+
+        if (modeTab === "classes") {
+          const selectorOptions = CLASSES.map((c) => {
+            const unlocked = isClassUnlocked(c.number, doneList);
+            const done = doneList.includes(c.number);
+            const statusTag = done ? "[Completed]" : unlocked ? "[Unlocked]" : "[Locked]";
+            return `<option value="${c.number}" ${!unlocked ? "disabled" : ""} ${c.number === currentClass.number ? "selected" : ""}>Class ${c.number} ${statusTag} — ${c.track}</option>`;
+          }).join("");
+
+          const toolsHtml = currentClass.tools.length
+            ? currentClass.tools
+                .map(
+                  (t) => `
+                  <div class="card" style="background:#09111e;margin-bottom:10px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                      <strong>#${t.slot} — ${t.simName} <span class="badge">Simulated Tool</span></strong>
+                      <button class="btn" data-sim-cmd="${t.simCommand}">Run in Terminal</button>
+                    </div>
+                    <p class="muted" style="margin-top:6px;">Basic starter code only (full tool guide &amp; complete code in Hack Books Store):</p>
+                    <div class="code-block">${t.basicCode}</div>
+                  </div>
+                `
+                )
+                .join("")
+            : `<p class="muted">Classes 1–19 cover foundational coding &amp; ethical security concepts. 10 simulated tools per class appear starting from Class 20.</p>`;
+
+          area.innerHTML = `
+            <div class="card">
+              <label for="class-selector">Select Unlocked Class (Locked classes open only after finishing the previous class)</label>
+              <select id="class-selector">${selectorOptions}</select>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                <h3>${currentClass.title}</h3>
+                <span class="badge ${isCurrentDone ? "badge-green" : "badge-amber"}">${isCurrentDone ? "COMPLETED" : "IN PROGRESS"}</span>
+              </div>
+              <p class="muted" style="margin-top:6px;">${currentClass.summary}</p>
+              <div class="code-block">${currentClass.basicLessonCode}</div>
+
+              <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-success" id="finish-class-btn">${isCurrentDone ? "Class Completed" : "Finish & Complete Class " + currentClass.number}</button>
+                <button class="btn" id="prev-class-btn" ${currentClass.number <= 1 ? "disabled" : ""}>Previous Class</button>
+                <button class="btn btn-primary" id="next-class-btn" ${!nextClassUnlocked ? "disabled" : ""}>${nextClassUnlocked ? "Next Class (" + (currentClass.number + 1) + ")" : "Next Class Locked"}</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Simulated Tools in Class ${currentClass.number} (${currentClass.tools.length})</h3>
+              ${toolsHtml}
+            </div>
+          `;
+
+          document.getElementById("class-selector").onchange = (e) => {
+            const chosen = Number(e.target.value);
+            if (!isClassUnlocked(chosen, doneList)) {
+              showToast(`Finish Class ${chosen - 1} first to open Class ${chosen}.`);
+              renderInner();
+              return;
+            }
+            selectedClassNum = chosen;
+            renderInner();
+          };
+
+          document.getElementById("prev-class-btn").onclick = () => {
+            if (selectedClassNum > 1) {
+              selectedClassNum -= 1;
+              renderInner();
+            }
+          };
+
+          document.getElementById("next-class-btn").onclick = () => {
+            const nextNum = selectedClassNum + 1;
+            if (!isClassUnlocked(nextNum, doneList)) {
+              showToast(`Complete Class ${selectedClassNum} first to unlock Class ${nextNum}.`);
+              return;
+            }
+            selectedClassNum = nextNum;
+            renderInner();
+          };
+
+          document.getElementById("finish-class-btn").onclick = async () => {
+            if (!window.SignalCraftState.user) {
+              showToast("Please sign in with Google first to save class completion.");
+              return;
+            }
+            const uid = window.SignalCraftState.user.uid;
+            await db.collection("users").doc(uid).set(
+              {
+                completedClasses: firebase.firestore.FieldValue.arrayUnion(currentClass.number)
+              },
+              { merge: true }
+            );
+            if (!window.SignalCraftState.profile.completedClasses.includes(currentClass.number)) {
+              window.SignalCraftState.profile.completedClasses.push(currentClass.number);
+            }
+            showToast(`Class ${currentClass.number} completed! ${currentClass.number < 100 ? "Class " + (currentClass.number + 1) + " is now unlocked." : "Missions unlocked!"}`);
+            renderInner();
+          };
+
+          area.querySelectorAll("[data-sim-cmd]").forEach((btn) => {
+            btn.onclick = () => {
+              document.getElementById("lab-terminal-input").value = btn.getAttribute("data-sim-cmd");
+              document.getElementById("lab-terminal-run").click();
+            };
+          });
+        } else {
+          const missionCards = MISSIONS.map(
+            (m) => `
+              <div class="card" style="background:#09111e;margin-bottom:10px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong>${m.title}</strong>
+                  <span class="badge badge-green">${m.difficulty}</span>
+                </div>
+                <p class="muted" style="margin-top:6px;">${m.prompt}</p>
+                <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn btn-primary" data-load-mission="${m.id}">Run in Terminal</button>
+                </div>
+              </div>
+            `
+          ).join("");
+
+          area.innerHTML = `<div class="card"><h3>Missions (After Class 100)</h3>${missionCards}</div>`;
+
+          area.querySelectorAll("[data-load-mission]").forEach((btn) => {
+            btn.onclick = () => {
+              selectedMissionId = btn.getAttribute("data-load-mission");
+              const m = MISSIONS.find((x) => x.id === selectedMissionId);
+              document.getElementById("lab-terminal-input").value = m.requiredCommand;
+              document.getElementById("lab-terminal-run").click();
+            };
+          });
+        }
+
+        const screenEl = document.getElementById("lab-terminal-screen");
+        const inputEl = document.getElementById("lab-terminal-input");
+        const runBtn = document.getElementById("lab-terminal-run");
+        const clearBtn = document.getElementById("lab-terminal-clear");
+
+        const runCmd = () => {
+          const val = inputEl.value;
+          if (!val.trim()) return;
+          const out = evaluateTerminalCommand(val, currentClass, currentMission);
+          if (out === "__CLEAR__") {
+            screenEl.textContent = "";
+          } else {
+            screenEl.textContent += `\n$ ${val}\n${out}\n`;
+            screenEl.scrollTop = screenEl.scrollHeight;
+          }
+          inputEl.value = "";
+        };
+
+        runBtn.onclick = runCmd;
+        inputEl.onkeydown = (e) => {
+          if (e.key === "Enter") runCmd();
+        };
+        clearBtn.onclick = () => {
+          screenEl.textContent = "Terminal cleared.\n";
+        };
+      }
+
+      renderInner();
+    }
+  };
+})();
